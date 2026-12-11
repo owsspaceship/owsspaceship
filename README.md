@@ -8,7 +8,7 @@
 
 I am a Mathematics student at the **University of Cape Town** with a particular interest in **Mathematical Statistics**, advanced mathematical theory and computational methods.
 
-My interests lie at the intersection of mathematics, statistics and computer science. I enjoy exploring abstract mathematical concepts, understanding the theoretical foundations of computational algorithms, and translating these ideas into practical implementations, statistical models and computational experiments.
+My interests lie at the intersection of mathematics, statistics and computational problems. I enjoy exploring abstract mathematical concepts, understanding the theoretical foundations of computational algorithms, and translating these ideas into practical implementations, statistical models and computational experiments.
 
 I am particularly interested in bridging theoretical mathematics and applied computation through projects that investigate mathematical structures, statistical relationships and algorithmic methods.
 
