@@ -1,26 +1,15 @@
+![Cape Town Living Scene](header.svg)
 
-<div align="center">
-  <img src="header.svg" width="100%" alt="Cape Town Living Scene" />
-</div>
+# Owen Mboma
 
-<h1 align="center">Owen Mboma</h1>
+### Mathematics · Mathematical Statistics · Computational Science
 
-<h3 align="center">
-  Mathematics · Mathematical Statistics · Computational Science
-</h3>
+Mathematics student at the **University of Cape Town (UCT)**, interested in the theoretical foundations of mathematics, statistical modelling and computational methods.
 
-<p align="center">
-  Mathematics student at the <strong>University of Cape Town (UCT)</strong>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Mathematics-UCT-blue?style=flat" />
-  <img src="https://img.shields.io/badge/Interests-Data%20Science-181717?style=flat" />
-  <img src="https://img.shields.io/badge/Interests-Machine%20Learning-181717?style=flat" />
-</p>
-
----
-
+[![GitHub](https://img.shields.io/badge/GitHub-owsspaceship-181717?style=flat&logo=github)](https://github.com/owsspaceship)
+![Mathematics](https://img.shields.io/badge/Field-Mathematics-blue?style=flat)
+![Data Science](https://img.shields.io/badge/Interest-Data%20Science-3776AB?style=flat)
+![Machine Learning](https://img.shields.io/badge/Interest-Machine%20Learning-orange?style=flat)
 
 ---
 
@@ -35,7 +24,6 @@ I am particularly interested in bridging theoretical mathematics and applied com
 ## Research & Technical Interests
 
 **Pure & Advanced Mathematics**
-
 - Graph Theory and Combinatorics
 - Functional Analysis and Operator Theory
 - Linear Algebra and Abstract Algebra
@@ -44,7 +32,6 @@ I am particularly interested in bridging theoretical mathematics and applied com
 - Optimisation and Numerical Methods
 
 **Mathematical Statistics & Probability**
-
 - Statistical Inference and Estimation
 - Stochastic Processes
 - Time Series Analysis
@@ -53,7 +40,6 @@ I am particularly interested in bridging theoretical mathematics and applied com
 - Probability Theory
 
 **Applied & Computational Mathematics**
-
 - Mathematical Modelling
 - Numerical Analysis
 - Computational Statistics
@@ -61,7 +47,6 @@ I am particularly interested in bridging theoretical mathematics and applied com
 - Simulation and Monte Carlo Methods
 
 **Data Science & Artificial Intelligence**
-
 - Statistical Learning
 - Machine Learning
 - Deep Learning and Neural Networks
@@ -69,32 +54,46 @@ I am particularly interested in bridging theoretical mathematics and applied com
 - Graph Neural Networks
 
 **Quantitative Finance**
-
 - Financial Mathematics
 - Stochastic Modelling
 - Portfolio Optimisation
 - Quantitative Risk Analysis
 - Financial Time Series
 
+---
+
 ## Selected Projects
 
 A collection of mathematical implementations, computational experiments, machine learning projects and applied research.
 
-- [**Fraud Detection using Graph Neural Networks**](https://github.com/owsspaceship/-fraud-detection-gnn) — Exploring graph-based machine learning approaches to financial fraud detection.
+**[Fraud Detection using Graph Neural Networks](https://github.com/owsspaceship/-fraud-detection-gnn)**
 
-- [**AI Collusion Detection**](https://github.com/owsspaceship/ai-collusion-detection) — An applied AI project investigating the detection of collusive behaviour.
+Exploring graph-based machine learning approaches to financial fraud detection.
 
-- [**Artificial Neural Networks**](https://github.com/owsspaceship/ANN_Assignment) — Exploring neural network architectures, learning algorithms and computational implementations.
+**[AI Collusion Detection](https://github.com/owsspaceship/ai-collusion-detection)**
 
-- [**Digital Minds**](https://github.com/owsspaceship/digital_minds_track4) — Collaborative software development and applied computing.
+An applied AI project investigating the detection of collusive behaviour.
+
+**[Artificial Neural Networks](https://github.com/owsspaceship/ANN_Assignment)**
+
+Exploring neural network architectures, learning algorithms and computational implementations.
+
+**[Digital Minds](https://github.com/owsspaceship/digital_minds_track4)**
+
+Collaborative software development and applied computing.
 
 More projects in mathematical statistics, graph theory, quantitative finance and computational mathematics will be added as I continue developing and exploring these areas.
 
+---
+
 ## Languages & Technologies
 
-\<p align="center">
-&#x20; \<img src="[https://skillicons.dev/icons?i=python,r,java,git,github,vscode](https://skillicons.dev/icons?i=python,r,java,git,github,vscode)" alt="Python, R, Java, Git, GitHub and VS Code" />
-\</p>
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![R](https://img.shields.io/badge/R-276DC3?style=flat&logo=r&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)
+![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=flat&logo=visualstudiocode&logoColor=white)
 
 **Python:** NumPy · Pandas · SciPy · Scikit-learn · Matplotlib · PyTorch
 
@@ -103,6 +102,8 @@ More projects in mathematical statistics, graph theory, quantitative finance and
 **Java:** Object-Oriented Programming · Data Structures · Algorithms
 
 **Tools:** Git · GitHub · VS Code · Jupyter
+
+---
 
 ## Current Focus
 
@@ -113,22 +114,14 @@ More projects in mathematical statistics, graph theory, quantitative finance and
 - Building machine learning and deep learning projects.
 - Investigating mathematical methods in quantitative finance.
 
+---
+
 ## GitHub Activity
 
-\<p align="center">
-&#x20; \<img src="[https://github-readme-stats.vercel.app/api?username=owsspaceship&show_icons=true&theme=github_dark&hide_border=true&rank_icon=github](https://github-readme-stats.vercel.app/api?username=owsspaceship\&show_icons=true\&theme=github_dark\&hide_border=true\&rank_icon=github)" height="165" alt="GitHub statistics" />
-&#x20; \<img src="[https://github-readme-stats.vercel.app/api/top-langs/?username=owsspaceship&layout=compact&theme=github_dark&hide_border=true](https://github-readme-stats.vercel.app/api/top-langs/?username=owsspaceship\&layout=compact\&theme=github_dark\&hide_border=true)" height="165" alt="Most used programming languages" />
-\</p>
+![GitHub Statistics](https://github-readme-stats.vercel.app/api?username=owsspaceship&show_icons=true&theme=github_dark&hide_border=true&rank_icon=github)
+
+![Most Used Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=owsspaceship&layout=compact&theme=github_dark&hide_border=true)
 
 ---
 
-\<p align="center">
-&#x20; \<em>Understanding the mathematics behind the algorithms, then building them.\</em>
-\</p>
-
-\<div align="center">
-&#x20; \<picture>
-&#x20;   \<source media="(prefers-color-scheme: dark)" srcset="garden-footer-night.svg" />
-&#x20;   \<img src="garden-footer.svg" width="900" alt="Seasonal Living Scene garden" />
-&#x20; \</picture>
-\</div>
+*Understanding the mathematics behind the algorithms, then building them.*
