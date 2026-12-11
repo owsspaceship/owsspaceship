@@ -1,0 +1,51 @@
+name: Update Living Scene Profile
+
+on:
+  schedule:
+    # Refresh every 2 hours so Cape Town weather, sky, and commits stay current
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate_scene.py"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-scene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate Living Scene SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+          GITHUB_USER: ${{ github.repository_owner }}
+          SCENE_LOCATION: "CAPE TOWN, SOUTH AFRICA"
+          SCENE_LAT: "-33.9249"
+          SCENE_LON: "18.4241"
+          SCENE_TZ: "Africa/Johannesburg"
+        run: python scripts/generate_scene.py
+
+      - name: Commit updated SVGs if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/living-scene.svg assets/garden-beds.svg assets/growing-season.svg
+          if git diff --cached --quiet; then
+            echo "No SVG changes to commit."
+          else
+            git commit -m "chore: update living scene profile cards"
+            git push
+          fi
