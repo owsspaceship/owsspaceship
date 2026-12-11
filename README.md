@@ -6,14 +6,28 @@
 
 ### About Me
 
-Mathematics student at the **University of Cape Town (UCT)** with a strong focus on **Mathematical Statistics**, **Applied Mathematics**, and **Computational Methods**.
+I am a Mathematics student at the **University of Cape Town** with a particular interest in **Mathematical Statistics**, advanced mathematical theory and computational methods.
 
-I am interested in translating mathematical and statistical theory into working code—building projects from first principles to bridge rigorous theory with computational practice:
+My interests lie at the intersection of mathematics, statistics and computer science. I enjoy exploring abstract mathematical concepts, understanding the theoretical foundations of computational algorithms, and translating these ideas into practical implementations, statistical models and computational experiments.
 
-- **Mathematical & Statistical Computing** — Implementing numerical methods, linear algebra, optimisation, and statistical inference algorithms from first principles.
-- **Data Science** — Statistical modelling, exploratory data analysis, Bayesian inference, and data-driven problem solving.
-- **Quantitative Finance** — Stochastic processes, financial time series, portfolio optimisation, and quantitative risk modelling.
-- **Machine Learning & Deep Learning** — Building and experimenting with predictive models, neural networks, and learning algorithms from scratch as well as in modern frameworks.
+I am particularly interested in bridging theoretical mathematics and applied computation through projects that investigate mathematical structures, statistical relationships and algorithmic methods.
+
+#### Research & Technical Interests
+
+- **Pure & Advanced Mathematics** — Graph Theory and Combinatorics; Functional Analysis and Operator Theory; Linear Algebra and Abstract Algebra; Discrete Mathematics; Real and Complex Analysis; Optimisation and Numerical Methods.
+- **Mathematical Statistics & Probability** — Statistical Inference and Estimation; Stochastic Processes; Time Series Analysis; Regression and Statistical Modelling; Bayesian Statistics; Probability Theory.
+- **Applied & Computational Mathematics** — Mathematical Modelling; Numerical Analysis; Computational Statistics; Algorithm Design and Implementation; Simulation and Monte Carlo Methods.
+- **Data Science & Artificial Intelligence** — Statistical Learning; Machine Learning; Deep Learning and Neural Networks; Predictive Modelling; Graph Neural Networks.
+- **Quantitative Finance** — Financial Mathematics; Stochastic Modelling; Portfolio Optimisation; Quantitative Risk Analysis; Financial Time Series.
+
+#### Current Focus
+
+- Exploring advanced topics in functional analysis and operator theory.
+- Developing a deeper understanding of graph theory and its computational applications.
+- Implementing statistical and mathematical models from first principles.
+- Exploring stochastic processes and time series analysis.
+- Building machine learning and deep learning projects.
+- Investigating mathematical methods in quantitative finance.
 
 ---
 
@@ -40,6 +54,11 @@ I am interested in translating mathematical and statistical theory into working 
 ---
 
 ### Technical Stack
+
+- **Python:** NumPy · Pandas · SciPy · Scikit-learn · Matplotlib · PyTorch
+- **R:** Statistical Computing · Data Analysis · Statistical Modelling · Visualisation
+- **Java:** Object-Oriented Programming · Data Structures · Algorithms
+- **Tools:** Git · GitHub · VS Code · Jupyter
 
 <p>
   <img src="https://img.shields.io/badge/Python-3572A5?style=flat-square&logo=python&logoColor=white" alt="Python" />
