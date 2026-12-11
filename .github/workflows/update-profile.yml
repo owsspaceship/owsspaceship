@@ -12,6 +12,10 @@ on:
       - "scripts/generate_scene.py"
       - ".github/workflows/update-profile.yml"
 
+concurrency:
+  group: update-living-scene-profile-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
