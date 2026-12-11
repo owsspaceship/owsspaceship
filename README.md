@@ -1,12 +1,26 @@
-&#x20;\<div align="center">   \<picture>     \<source media="(prefers-color-scheme: dark)" srcset="header-night.svg" />     \<img src="header.svg" width="900" alt="Living Scene — Cape Town weather-responsive animated garden" />   \</picture> \</div>
 
-\<h1 align="center">Owen Mboma\</h1>
+<div align="center">
+  <img src="header.svg" width="100%" alt="Cape Town Living Scene" />
+</div>
 
-\<h3 align="center">Mathematics · Mathematical Statistics · Computational Science\</h3>
+<h1 align="center">Owen Mboma</h1>
 
-\<p align="center">   Mathematics student at the \<strong>University of Cape Town (UCT)\</strong> \</p>
+<h3 align="center">
+  Mathematics · Mathematical Statistics · Computational Science
+</h3>
 
-\<p align="center">   \<a href="[https://github.com/owsspaceship](https://github.com/owsspaceship)">     \<img src="[https://img.shields.io/badge/GitHub-owsspaceship-181717?style=flat&logo=github](https://img.shields.io/badge/GitHub-owsspaceship-181717?style=flat\&logo=github)" />   \</a>   \<img src="[https://img.shields.io/badge/University-University%20of%20Cape%20Town-blue?style=flat](https://img.shields.io/badge/University-University%20of%20Cape%20Town-blue?style=flat)" /> \</p>
+<p align="center">
+  Mathematics student at the <strong>University of Cape Town (UCT)</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Mathematics-UCT-blue?style=flat" />
+  <img src="https://img.shields.io/badge/Interests-Data%20Science-181717?style=flat" />
+  <img src="https://img.shields.io/badge/Interests-Machine%20Learning-181717?style=flat" />
+</p>
+
+---
+
 
 ---
 
