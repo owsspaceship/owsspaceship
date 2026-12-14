@@ -2,12 +2,12 @@
 <defs>
   <clipPath id="cardClip"><rect x="1" y="1" width="898" height="388" rx="16"/></clipPath>
   <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#1e3a5f"/>
-    <stop offset="100%" stop-color="#64748b"/>
+    <stop offset="0%" stop-color="#0c4a6e"/>
+    <stop offset="100%" stop-color="#38bdf8"/>
   </linearGradient>
   <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#365314"/>
-    <stop offset="100%" stop-color="#1f320a"/>
+    <stop offset="0%" stop-color="#3f6212"/>
+    <stop offset="100%" stop-color="#253b09"/>
   </linearGradient>
   <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
     <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
@@ -21,22 +21,21 @@
 </defs>
 <g clip-path="url(#cardClip)">
   <rect x="0" y="0" width="900" height="390" fill="url(#skyGrad)"/>
-  <g transform="translate(190,95) scale(1.0)" opacity="0.45" fill="#e2e8f0"><ellipse cx="0" cy="0" rx="46" ry="18"/><ellipse cx="-24" cy="4" rx="28" ry="14"/><ellipse cx="26" cy="5" rx="30" ry="13"/></g>
-  <g transform="translate(470,75) scale(1.25)" opacity="0.45" fill="#e2e8f0"><ellipse cx="0" cy="0" rx="46" ry="18"/><ellipse cx="-24" cy="4" rx="28" ry="14"/><ellipse cx="26" cy="5" rx="30" ry="13"/></g>
-  <g transform="translate(710,110) scale(0.95)" opacity="0.45" fill="#e2e8f0"><ellipse cx="0" cy="0" rx="46" ry="18"/><ellipse cx="-24" cy="4" rx="28" ry="14"/><ellipse cx="26" cy="5" rx="30" ry="13"/></g>
-  <path d="M0,255 Q210,205 420,248 T900,210 L900,320 L0,320 Z" fill="#2c4658"/>
-  <path d="M0,275 Q260,235 540,275 T900,252 L900,330 L0,330 Z" fill="#1e3240"/>
+  <circle cx="720" cy="92" r="52" fill="url(#sunGlow)"/>
+  <circle cx="720" cy="92" r="22" fill="#fef08a"/>
+  <path d="M0,255 Q210,205 420,248 T900,210 L900,320 L0,320 Z" fill="#2c5f78"/>
+  <path d="M0,275 Q260,235 540,275 T900,252 L900,330 L0,330 Z" fill="#1e4559"/>
   <rect x="143" y="250" width="4" height="55" fill="#2b1e16"/>
-  <circle cx="145" cy="250" r="27" fill="#3f6212" opacity="0.92"/>
+  <circle cx="145" cy="250" r="27" fill="#4d7c0f" opacity="0.92"/>
   <rect x="216" y="258" width="4" height="47" fill="#2b1e16"/>
-  <circle cx="218" cy="258" r="22" fill="#3f6212" opacity="0.92"/>
+  <circle cx="218" cy="258" r="22" fill="#4d7c0f" opacity="0.92"/>
   <rect x="616" y="245" width="4" height="60" fill="#2b1e16"/>
-  <circle cx="618" cy="245" r="26" fill="#3f6212" opacity="0.92"/>
+  <circle cx="618" cy="245" r="26" fill="#4d7c0f" opacity="0.92"/>
   <polygon points="695,252 719,234 743,252" fill="#334155"/>
   <rect x="699" y="252" width="40" height="36" fill="#1e293b"/>
   <rect x="721" y="266" width="11" height="22" fill="#0f172a"/>
   <rect x="705" y="262" width="11" height="11" rx="1" fill="#38bdf8" opacity="0.5"/>
-  <rect x="0" y="302" width="900" height="32" fill="#365314"/>
+  <rect x="0" y="302" width="900" height="32" fill="#3f6212"/>
   <rect x="0" y="334" width="900" height="56" fill="url(#groundGrad)"/>
   <circle cx="96.0" cy="304" r="1.8" fill="#4d7c0f" opacity="0.7"/>
   <circle cx="110.9" cy="304" r="1.8" fill="#4d7c0f" opacity="0.7"/>
@@ -124,7 +123,7 @@
   <circle cx="839.1" cy="227.0" r="4.2" fill="#f59e0b"/>
   <circle cx="854.0" cy="304" r="1.8" fill="#4d7c0f" opacity="0.7"/>
   <g fill="#090d16"><ellipse cx="54" cy="300" rx="10" ry="6"/><circle cx="63" cy="295" r="4.5"/><polygon points="60,292 61,286 64,291"/><polygon points="64,292 67,286 67,292"/><path d="M45,299 Q35,289 40,282" stroke="#090d16" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="48" y="303" width="2.5" height="6" rx="1"/><rect x="57" y="303" width="2.5" height="6" rx="1"/></g>
-  <text x="34" y="42" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="1.6">CAPE TOWN, SOUTH AFRICA · 21°C · PARTLY CLOUDY · 17:52</text>
+  <text x="34" y="42" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="1.6">CAPE TOWN, SOUTH AFRICA · 23°C · CLEAR · 08:16</text>
   <text x="34" y="366" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="0.4">github.com/owsspaceship</text>
   <text x="866" y="366" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="0.3">each plant is a week of contributions · 37 this year</text>
 </g>
