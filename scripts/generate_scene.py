@@ -471,19 +471,21 @@ def render_living_scene(
         '  <path d="M0,222 Q220,228 430,221 T900,224 L900,334 L0,334 Z" fill="url(#seaGrad)"/>'
     )
     parts.append(
-        f'  <path d="M0,246 L40,228 L78,211 L113,189 L149,170 L187,158 '
-        f'L222,153 L270,151 L316,153 L350,161 L379,175 L406,195 L433,220 '
-        f'L463,239 L500,248 Z" fill="{pal["hill_back"]}"/>'
+        f'  <path d="M0,246 L35,229 L68,209 L100,190 L130,173 L158,164 '
+        f'L185,154 L211,151 L368,151 L393,154 L414,163 L435,179 L453,199 '
+        f'L470,223 L488,245 L500,249 Z" fill="{pal["hill_back"]}"/>'
     )
     parts.append(
-        f'  <path d="M398,246 Q449,230 490,220 L535,214 L572,203 L610,193 '
-        f'L643,180 L667,166 L686,172 L704,190 L732,208 L774,219 L830,225 L900,226 '
+        f'  <path d="M398,246 Q444,230 486,223 L520,218 L550,211 L581,201 '
+        f'L608,187 L628,173 L645,165 L654,169 L666,180 L681,194 L704,207 '
+        f'L738,216 L778,222 L830,225 L900,226 '
         f'L900,255 L398,260 Z" fill="{pal["hill_front"]}"/>'
     )
     parts.append(
-        f'  <path d="M154,173 Q227,157 316,160 M175,184 Q245,169 338,173 '
-        f'M470,231 Q535,218 584,207 M700,198 Q739,216 784,223" '
-        f'fill="none" stroke="{pal["hill_back"]}" stroke-width="2" opacity="0.58"/>'
+        '  <path d="M145,171 L184,159 L211,155 L365,155 L390,160 '
+        'M169,181 L213,169 L356,169 L393,177 M201,191 L286,179 L366,180 '
+        'M498,229 L552,216 L586,206 M609,190 L640,174 L654,174 L670,189 '
+        'M692,205 L725,217" fill="none" stroke="#cbd5e1" stroke-width="1.5" opacity="0.3"/>'
     )
 
     # A pale crescent of sand and a thin line of surf frame the bay.
@@ -509,15 +511,15 @@ def render_living_scene(
         (572, 324, 1.0), (614, 296, 0.75), (660, 316, 0.9), (704, 329, 0.8),
         (750, 302, 1.0), (797, 322, 0.85), (845, 294, 0.9), (878, 329, 0.75),
     ]
-    shell_colors = ("#fff1d6", "#f4d8b8", "#e7c7a2", "#f8e9d0")
+    shell_colors = ("#76533f", "#8a6048", "#66534a", "#9a7051")
     for idx, (sx, sy, scale) in enumerate(shells):
         color = shell_colors[idx % len(shell_colors)]
         parts.append(
             f'  <g transform="translate({sx},{sy}) rotate({(idx * 37) % 180}) scale({scale})">'
             f'<path d="M-6,3 Q-7,-3 0,-7 Q7,-3 6,3 Q0,6 -6,3 Z" fill="{color}" '
-            'stroke="#b89772" stroke-width="0.8"/>'
+            'stroke="#47372e" stroke-width="0.8"/>'
             '<path d="M0,4 L0,-5 M-4,2 L-2,-3 M4,2 L2,-3" '
-            'fill="none" stroke="#c9a982" stroke-width="0.65"/>'
+            'fill="none" stroke="#c6a083" stroke-width="0.65"/>'
             "</g>"
         )
 
