@@ -125,6 +125,7 @@ def fetch_weather(lat: float, lon: float, tz_name: str) -> dict[str, Any]:
             "category": category,
             "is_day": is_day,
             "hour": now_local.hour + now_local.minute / 60.0,
+            "month": now_local.month,
             "time_str": now_local.strftime("%H:%M"),
             "sunrise_hour": sunrise_hour,
             "sunset_hour": sunset_hour,
@@ -137,6 +138,7 @@ def fetch_weather(lat: float, lon: float, tz_name: str) -> dict[str, Any]:
             "category": "clear",
             "is_day": 6.5 <= hour <= 19.5,
             "hour": hour,
+            "month": now_local.month,
             "time_str": now_local.strftime("%H:%M"),
             "sunrise_hour": 6.0,
             "sunset_hour": 19.5,
@@ -332,10 +334,6 @@ def get_sky_palette(weather: dict[str, Any]) -> dict[str, Any]:
             "sky_bottom": "#1e293b" if is_night else "#475569",
             "hill_back": "#192434" if is_night else "#334155",
             "hill_front": "#121b28" if is_night else "#1e293b",
-            "tree_color": "#5c3416" if is_night else "#2f4f2f",
-            "ground_top": "#1c2611",
-            "ground_bottom": "#121a0a",
-            "window_glow": True,
         }
 
     if is_night:
@@ -346,10 +344,6 @@ def get_sky_palette(weather: dict[str, Any]) -> dict[str, Any]:
             "sky_bottom": "#18273e",
             "hill_back": "#23334c",
             "hill_front": "#192539",
-            "tree_color": "#8c4a14",
-            "ground_top": "#2b3711",
-            "ground_bottom": "#1b2409",
-            "window_glow": True,
         }
 
     if is_twilight:
@@ -360,10 +354,6 @@ def get_sky_palette(weather: dict[str, Any]) -> dict[str, Any]:
             "sky_bottom": "#c2410c",
             "hill_back": "#3b2840",
             "hill_front": "#23192d",
-            "tree_color": "#7c2d12",
-            "ground_top": "#2b3512",
-            "ground_bottom": "#182008",
-            "window_glow": True,
         }
 
     if cat in ("cloudy", "partly_cloudy"):
@@ -374,10 +364,6 @@ def get_sky_palette(weather: dict[str, Any]) -> dict[str, Any]:
             "sky_bottom": "#64748b",
             "hill_back": "#2c4658",
             "hill_front": "#1e3240",
-            "tree_color": "#3f6212",
-            "ground_top": "#365314",
-            "ground_bottom": "#1f320a",
-            "window_glow": False,
         }
 
     # Clear daytime sky
@@ -388,10 +374,6 @@ def get_sky_palette(weather: dict[str, Any]) -> dict[str, Any]:
         "sky_bottom": "#38bdf8",
         "hill_back": "#2c5f78",
         "hill_front": "#1e4559",
-        "tree_color": "#4d7c0f",
-        "ground_top": "#3f6212",
-        "ground_bottom": "#253b09",
-        "window_glow": False,
     }
 
 
@@ -410,15 +392,18 @@ def render_living_scene(
     sea_bottom = "#176477" if daylight else "#102b3e"
     beach_top = "#ead8b1" if daylight else "#827866"
     beach_bottom = "#c5b28d" if daylight else "#625c50"
-    city_color = "#ded8c9" if daylight else "#89949a"
-    city_shadow = "#71828b" if daylight else "#35434d"
-    window_color = "#fde68a" if pal["window_glow"] else "#dbeafe"
+    beach_people = (
+        weather["month"] in (9, 10, 11, 12, 1, 2)
+        and weather["temp_c"] > 12
+        and weather["category"] not in ("rain", "storm")
+    )
+    silhouette = "#263b42" if daylight else "#17232d"
 
     hud_text = (
         f"{location_label} · {weather['temp_c']}°C · "
         f"{weather['label']} · {weather['time_str']}"
     )
-    footer_right = f"each plant is a week of contributions · {stats['year_total']:,} this year"
+    footer_right = f"CAPE TOWN COAST · {stats['year_total']:,} CONTRIBUTIONS THIS YEAR"
 
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Living Scene for {html.escape(username)}">',
@@ -427,10 +412,6 @@ def render_living_scene(
         '  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">',
         f'    <stop offset="0%" stop-color="{pal["sky_top"]}"/>',
         f'    <stop offset="100%" stop-color="{pal["sky_bottom"]}"/>',
-        "  </linearGradient>",
-        '  <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">',
-        f'    <stop offset="0%" stop-color="{pal["ground_top"]}"/>',
-        f'    <stop offset="100%" stop-color="{pal["ground_bottom"]}"/>',
         "  </linearGradient>",
         '  <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">',
         f'    <stop offset="0%" stop-color="{sea_top}"/>',
@@ -505,33 +486,9 @@ def render_living_scene(
         f'fill="none" stroke="{pal["hill_back"]}" stroke-width="2" opacity="0.58"/>'
     )
 
-    # A small band of Camps Bay homes sits between the mountain and the shore.
-    buildings = [
-        (36, 238, 18, 12), (61, 232, 15, 17), (84, 235, 21, 14),
-        (115, 229, 17, 18), (145, 232, 23, 16), (178, 226, 18, 20),
-        (209, 231, 20, 15), (243, 224, 17, 22), (274, 227, 24, 19),
-        (312, 230, 19, 16), (345, 224, 22, 21), (381, 229, 18, 16),
-        (420, 232, 24, 16), (457, 226, 20, 21), (491, 231, 17, 15),
-        (523, 229, 23, 18), (563, 233, 17, 14), (595, 229, 24, 17),
-        (635, 233, 18, 14), (669, 230, 22, 18), (710, 234, 17, 14),
-        (743, 230, 23, 17), (785, 234, 18, 13), (817, 231, 24, 15),
-    ]
-    for idx, (bx, by, bw, bh) in enumerate(buildings):
-        body = city_color if idx % 3 else "#f0e9d8"
-        parts.append(f'  <rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="{body}" opacity="0.94"/>')
-        parts.append(
-            f'  <path d="M{bx - 2},{by} L{bx + bw / 2},{by - 4} L{bx + bw + 2},{by}" '
-            f'fill="{city_shadow}" opacity="0.9"/>'
-        )
-        for wx in range(bx + 4, bx + bw - 2, 7):
-            parts.append(
-                f'  <rect x="{wx}" y="{by + 4}" width="2.5" height="3" '
-                f'fill="{window_color}" opacity="0.8"/>'
-            )
-
     # A pale crescent of sand and a thin line of surf frame the bay.
     parts.append(
-        '  <path d="M0,270 Q150,266 285,273 T570,269 T900,263 L900,334 L0,334 Z" '
+        '  <path d="M0,270 Q150,266 285,273 T570,269 T900,263 L900,390 L0,390 Z" '
         'fill="url(#beachGrad)"/>'
     )
     parts.append(
@@ -544,74 +501,50 @@ def render_living_scene(
             f'fill="{pal["hill_front"]}" opacity="0.72"/>'
         )
 
-    # Keep the contribution garden in the foreground as a coastal green.
-    parts.append(
-        f'  <path d="M0,303 Q195,296 385,303 T900,300 L900,334 L0,334 Z" '
-        f'fill="{pal["ground_top"]}"/>'
-    )
-    parts.append(f'  <rect x="0" y="334" width="{w}" height="56" fill="url(#groundGrad)"/>')
-
-    # Plants: one per week of contributions across the garden
-    weekly = stats["weekly_totals"]
-    num_weeks = max(len(weekly), 1)
-    max_week = max(weekly) if any(weekly) else 1
-    x_start, x_end = 96, 854
-    step_x = (x_end - x_start) / max(num_weeks - 1, 1)
-    base_y = 305
-
-    for idx, count in enumerate(weekly):
-        px = round(x_start + idx * step_x, 1)
-        if count <= 0:
-            # Dormant seed / tiny sprout
-            parts.append(f'  <circle cx="{px}" cy="{base_y - 1}" r="1.8" fill="#4d7c0f" opacity="0.7"/>')
-            continue
-
-        ratio = min(1.0, count / max(max_week, 1))
-        stem_h = round(20 + ratio * 58, 1)
-        top_y = round(base_y - stem_h, 1)
-        stem_color = "#15803d" if ratio > 0.45 else "#166534"
-
-        # Stem
+    # Shells replace the contribution plants on the beach.
+    shells = [
+        (42, 315, 0.8), (83, 295, 0.9), (126, 327, 1.0), (169, 308, 0.75),
+        (207, 321, 0.85), (254, 294, 0.8), (302, 328, 1.0), (348, 307, 0.9),
+        (395, 319, 0.75), (439, 296, 1.0), (481, 329, 0.85), (526, 310, 0.8),
+        (572, 324, 1.0), (614, 296, 0.75), (660, 316, 0.9), (704, 329, 0.8),
+        (750, 302, 1.0), (797, 322, 0.85), (845, 294, 0.9), (878, 329, 0.75),
+    ]
+    shell_colors = ("#fff1d6", "#f4d8b8", "#e7c7a2", "#f8e9d0")
+    for idx, (sx, sy, scale) in enumerate(shells):
+        color = shell_colors[idx % len(shell_colors)]
         parts.append(
-            f'  <line x1="{px}" y1="{base_y}" x2="{px}" y2="{top_y}" '
-            f'stroke="{stem_color}" stroke-width="2" stroke-linecap="round"/>'
+            f'  <g transform="translate({sx},{sy}) rotate({(idx * 37) % 180}) scale({scale})">'
+            f'<path d="M-6,3 Q-7,-3 0,-7 Q7,-3 6,3 Q0,6 -6,3 Z" fill="{color}" '
+            'stroke="#b89772" stroke-width="0.8"/>'
+            '<path d="M0,4 L0,-5 M-4,2 L-2,-3 M4,2 L2,-3" '
+            'fill="none" stroke="#c9a982" stroke-width="0.65"/>'
+            "</g>"
         )
 
-        # Leaves along stem
-        leaf_levels = 3 if stem_h > 55 else (2 if stem_h > 35 else 1)
-        for lvl in range(1, leaf_levels + 1):
-            ly = round(base_y - (stem_h * lvl / (leaf_levels + 1)), 1)
-            side = 1 if (idx + lvl) % 2 == 0 else -1
+    if beach_people:
+        # A few beach walkers and playful dogs appear in warm, dry seasons only.
+        for px, py in ((170, 287), (390, 294), (620, 284)):
             parts.append(
-                f'  <path d="M{px},{ly} Q{px + 5 * side},{ly - 5} {px + 8 * side},{ly - 2} '
-                f'Q{px + 4 * side},{ly + 2} {px},{ly}" fill="#22c55e" opacity="0.85"/>'
+                f'  <g fill="{silhouette}" stroke="{silhouette}" stroke-width="3" '
+                'stroke-linecap="round" stroke-linejoin="round">'
+                f'<circle cx="{px}" cy="{py - 13}" r="3.5"/>'
+                f'<path d="M{px},{py - 9} L{px},{py + 1} M{px},{py - 5} '
+                f'L{px - 6},{py - 1} M{px},{py - 5} L{px + 6},{py - 9} '
+                f'M{px},{py + 1} L{px - 5},{py + 9} M{px},{py + 1} L{px + 6},{py + 8}"/>'
+                "</g>"
             )
-
-        # Bloom / bud at top of stem
-        if ratio >= 0.75:
-            bloom_color = "#f59e0b"
-            bloom_r = 4.2
-        elif ratio >= 0.35:
-            bloom_color = "#c2410c"
-            bloom_r = 3.5
-        else:
-            bloom_color = "#9a3412"
-            bloom_r = 2.8
-        parts.append(f'  <circle cx="{px}" cy="{top_y}" r="{bloom_r}" fill="{bloom_color}"/>')
-
-    # Silhouette cat on the left edge of the garden
-    cx, cy = 54, 304
-    parts.append(
-        f'  <g fill="#090d16">'
-        f'<ellipse cx="{cx}" cy="{cy - 4}" rx="10" ry="6"/>'
-        f'<circle cx="{cx + 9}" cy="{cy - 9}" r="4.5"/>'
-        f'<polygon points="{cx + 6},{cy - 12} {cx + 7},{cy - 18} {cx + 10},{cy - 13}"/>'
-        f'<polygon points="{cx + 10},{cy - 12} {cx + 13},{cy - 18} {cx + 13},{cy - 12}"/>'
-        f'<path d="M{cx - 9},{cy - 5} Q{cx - 19},{cy - 15} {cx - 14},{cy - 22}" stroke="#090d16" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
-        f'<rect x="{cx - 6}" y="{cy - 1}" width="2.5" height="6" rx="1"/>'
-        f'<rect x="{cx + 3}" y="{cy - 1}" width="2.5" height="6" rx="1"/>'
-        f"</g>"
-    )
+        for dx, dy in ((278, 303), (520, 311), (750, 300)):
+            parts.append(
+                f'  <g fill="{silhouette}" stroke="{silhouette}" stroke-width="2.5" '
+                'stroke-linecap="round" stroke-linejoin="round">'
+                f'<ellipse cx="{dx}" cy="{dy}" rx="9" ry="4"/>'
+                f'<circle cx="{dx + 8}" cy="{dy - 3}" r="3.2"/>'
+                f'<path d="M{dx + 9},{dy - 5} L{dx + 11},{dy - 9} '
+                f'L{dx + 13},{dy - 5} M{dx - 7},{dy - 2} Q{dx - 13},{dy - 8} {dx - 16},{dy - 5} '
+                f'M{dx - 5},{dy + 3} L{dx - 8},{dy + 7} M{dx + 1},{dy + 3} '
+                f'L{dx + 3},{dy + 7} M{dx + 6},{dy + 2} L{dx + 10},{dy + 6}"/>'
+                "</g>"
+            )
 
     # Rain overlay if raining or storming
     if pal["mode"] in ("rain", "storm"):
@@ -628,11 +561,11 @@ def render_living_scene(
         f'font-size="13" font-weight="600" letter-spacing="1.6">{html.escape(hud_text)}</text>'
     )
     parts.append(
-        f'  <text x="34" y="366" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+        f'  <text x="34" y="366" fill="{("#40515a" if daylight else "#cbd5e1")}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
         f'font-size="12" letter-spacing="0.4">github.com/{html.escape(username)}</text>'
     )
     parts.append(
-        f'  <text x="{w - 34}" y="366" text-anchor="end" fill="#cbd5e1" '
+        f'  <text x="{w - 34}" y="366" text-anchor="end" fill="{("#40515a" if daylight else "#cbd5e1")}" '
         f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
         f'font-size="12" letter-spacing="0.3">{html.escape(footer_right)}</text>'
     )
