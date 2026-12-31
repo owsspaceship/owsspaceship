@@ -405,6 +405,14 @@ def render_living_scene(
     w, h = 900, 390
     pal = get_sky_palette(weather)
     rng = random.Random(101)
+    daylight = not pal["is_night"] and pal["mode"] != "twilight"
+    sea_top = "#4b8fa0" if daylight else "#1c4358"
+    sea_bottom = "#176477" if daylight else "#102b3e"
+    beach_top = "#ead8b1" if daylight else "#827866"
+    beach_bottom = "#c5b28d" if daylight else "#625c50"
+    city_color = "#ded8c9" if daylight else "#89949a"
+    city_shadow = "#71828b" if daylight else "#35434d"
+    window_color = "#fde68a" if pal["window_glow"] else "#dbeafe"
 
     hud_text = (
         f"{location_label} · {weather['temp_c']}°C · "
@@ -423,6 +431,14 @@ def render_living_scene(
         '  <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">',
         f'    <stop offset="0%" stop-color="{pal["ground_top"]}"/>',
         f'    <stop offset="100%" stop-color="{pal["ground_bottom"]}"/>',
+        "  </linearGradient>",
+        '  <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">',
+        f'    <stop offset="0%" stop-color="{sea_top}"/>',
+        f'    <stop offset="100%" stop-color="{sea_bottom}"/>',
+        "  </linearGradient>",
+        '  <linearGradient id="beachGrad" x1="0" y1="0" x2="0" y2="1">',
+        f'    <stop offset="0%" stop-color="{beach_top}"/>',
+        f'    <stop offset="100%" stop-color="{beach_bottom}"/>',
         "  </linearGradient>",
         '  <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">',
         '    <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>',
@@ -469,33 +485,70 @@ def render_living_scene(
                 "</g>"
             )
 
-    # Rolling hills (back & front)
+    # Camps Bay sea, backed by the Table Mountain range and Lion's Head.
     parts.append(
-        f'  <path d="M0,255 Q210,205 420,248 T900,210 L900,320 L0,320 Z" fill="{pal["hill_back"]}"/>'
+        '  <path d="M0,222 Q220,228 430,221 T900,224 L900,334 L0,334 Z" fill="url(#seaGrad)"/>'
     )
     parts.append(
-        f'  <path d="M0,275 Q260,235 540,275 T900,252 L900,330 L0,330 Z" fill="{pal["hill_front"]}"/>'
+        f'  <path d="M0,246 L40,228 L78,211 L113,189 L149,170 L187,158 '
+        f'L222,153 L270,151 L316,153 L350,161 L379,175 L406,195 L433,220 '
+        f'L463,239 L500,248 Z" fill="{pal["hill_back"]}"/>'
+    )
+    parts.append(
+        f'  <path d="M398,246 Q449,230 490,220 L535,214 L572,203 L610,193 '
+        f'L643,180 L667,166 L686,172 L704,190 L732,208 L774,219 L830,225 L900,226 '
+        f'L900,255 L398,260 Z" fill="{pal["hill_front"]}"/>'
+    )
+    parts.append(
+        f'  <path d="M154,173 Q227,157 316,160 M175,184 Q245,169 338,173 '
+        f'M470,231 Q535,218 584,207 M700,198 Q739,216 784,223" '
+        f'fill="none" stroke="{pal["hill_back"]}" stroke-width="2" opacity="0.58"/>'
     )
 
-    # Stylized trees behind the garden
-    for tx, ty, rad in [(145, 250, 27), (218, 258, 22), (618, 245, 26)]:
-        parts.append(f'  <rect x="{tx - 2}" y="{ty}" width="4" height="{305 - ty}" fill="#2b1e16"/>')
-        parts.append(f'  <circle cx="{tx}" cy="{ty}" r="{rad}" fill="{pal["tree_color"]}" opacity="0.92"/>')
-
-    # Cozy cabin/house on the right hill
-    hx, hy = 695, 252
-    parts.append(f'  <polygon points="{hx},{hy} {hx + 24},{hy - 18} {hx + 48},{hy}" fill="#334155"/>')
-    parts.append(f'  <rect x="{hx + 4}" y="{hy}" width="40" height="36" fill="#1e293b"/>')
-    parts.append(f'  <rect x="{hx + 26}" y="{hy + 14}" width="11" height="22" fill="#0f172a"/>')
-    if pal["window_glow"]:
+    # A small band of Camps Bay homes sits between the mountain and the shore.
+    buildings = [
+        (36, 238, 18, 12), (61, 232, 15, 17), (84, 235, 21, 14),
+        (115, 229, 17, 18), (145, 232, 23, 16), (178, 226, 18, 20),
+        (209, 231, 20, 15), (243, 224, 17, 22), (274, 227, 24, 19),
+        (312, 230, 19, 16), (345, 224, 22, 21), (381, 229, 18, 16),
+        (420, 232, 24, 16), (457, 226, 20, 21), (491, 231, 17, 15),
+        (523, 229, 23, 18), (563, 233, 17, 14), (595, 229, 24, 17),
+        (635, 233, 18, 14), (669, 230, 22, 18), (710, 234, 17, 14),
+        (743, 230, 23, 17), (785, 234, 18, 13), (817, 231, 24, 15),
+    ]
+    for idx, (bx, by, bw, bh) in enumerate(buildings):
+        body = city_color if idx % 3 else "#f0e9d8"
+        parts.append(f'  <rect x="{bx}" y="{by}" width="{bw}" height="{bh}" fill="{body}" opacity="0.94"/>')
         parts.append(
-            f'  <rect x="{hx + 10}" y="{hy + 10}" width="11" height="11" rx="1" fill="#fde047" filter="url(#softGlow)"/>'
+            f'  <path d="M{bx - 2},{by} L{bx + bw / 2},{by - 4} L{bx + bw + 2},{by}" '
+            f'fill="{city_shadow}" opacity="0.9"/>'
         )
-    else:
-        parts.append(f'  <rect x="{hx + 10}" y="{hy + 10}" width="11" height="11" rx="1" fill="#38bdf8" opacity="0.5"/>')
+        for wx in range(bx + 4, bx + bw - 2, 7):
+            parts.append(
+                f'  <rect x="{wx}" y="{by + 4}" width="2.5" height="3" '
+                f'fill="{window_color}" opacity="0.8"/>'
+            )
 
-    # Ground strip
-    parts.append(f'  <rect x="0" y="302" width="{w}" height="32" fill="{pal["ground_top"]}"/>')
+    # A pale crescent of sand and a thin line of surf frame the bay.
+    parts.append(
+        '  <path d="M0,270 Q150,266 285,273 T570,269 T900,263 L900,334 L0,334 Z" '
+        'fill="url(#beachGrad)"/>'
+    )
+    parts.append(
+        '  <path d="M0,270 Q150,266 285,273 T570,269 T900,263" '
+        'fill="none" stroke="#e0f2f1" stroke-width="2" opacity="0.72"/>'
+    )
+    for rx, ry, rw, rh in [(156, 258, 13, 4), (366, 255, 18, 5), (788, 256, 14, 4)]:
+        parts.append(
+            f'  <ellipse cx="{rx}" cy="{ry}" rx="{rw}" ry="{rh}" '
+            f'fill="{pal["hill_front"]}" opacity="0.72"/>'
+        )
+
+    # Keep the contribution garden in the foreground as a coastal green.
+    parts.append(
+        f'  <path d="M0,303 Q195,296 385,303 T900,300 L900,334 L0,334 Z" '
+        f'fill="{pal["ground_top"]}"/>'
+    )
     parts.append(f'  <rect x="0" y="334" width="{w}" height="56" fill="url(#groundGrad)"/>')
 
     # Plants: one per week of contributions across the garden
