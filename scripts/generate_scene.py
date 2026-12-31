@@ -466,26 +466,41 @@ def render_living_scene(
                 "</g>"
             )
 
-    # Camps Bay sea, backed by the Table Mountain range and Lion's Head.
+    # Camps Bay sea, backed by the flat-topped Table Mountain range and Lion's Head.
     parts.append(
         '  <path d="M0,222 Q220,228 430,221 T900,224 L900,334 L0,334 Z" fill="url(#seaGrad)"/>'
     )
     parts.append(
-        f'  <path d="M0,246 L35,229 L68,209 L100,190 L130,173 L158,164 '
-        f'L185,154 L211,151 L368,151 L393,154 L414,163 L435,179 L453,199 '
-        f'L470,223 L488,245 L500,249 Z" fill="{pal["hill_back"]}"/>'
+        f'  <path d="M0,246 L32,232 L62,214 L92,194 L118,177 L142,161 '
+        f'L158,151 L178,149 L218,151 L260,149 L306,151 L350,149 L398,151 '
+        f'L416,158 L430,170 L446,187 L462,204 L478,224 L494,246 L500,249 Z" '
+        f'fill="{pal["hill_back"]}"/>'
     )
     parts.append(
-        f'  <path d="M398,246 Q444,230 486,223 L520,218 L550,211 L581,201 '
-        f'L608,187 L628,173 L645,165 L654,169 L666,180 L681,194 L704,207 '
-        f'L738,216 L778,222 L830,225 L900,226 '
+        f'  <path d="M398,246 L430,228 L458,214 L486,201 L512,188 L542,177 '
+        f'L568,165 L592,154 L612,148 L626,145 L640,149 L657,158 L672,168 '
+        f'L690,181 L711,194 L735,205 L766,217 L805,224 L858,225 L900,226 '
         f'L900,255 L398,260 Z" fill="{pal["hill_front"]}"/>'
     )
     parts.append(
-        '  <path d="M145,171 L184,159 L211,155 L365,155 L390,160 '
-        'M169,181 L213,169 L356,169 L393,177 M201,191 L286,179 L366,180 '
-        'M498,229 L552,216 L586,206 M609,190 L640,174 L654,174 L670,189 '
-        'M692,205 L725,217" fill="none" stroke="#cbd5e1" stroke-width="1.5" opacity="0.3"/>'
+        '  <path d="M158,151 L178,149 L218,151 L260,149 L306,151 L350,149 L398,151" '
+        'fill="none" stroke="#d7e1e5" stroke-width="3" opacity="0.58"/>'
+    )
+    parts.append(
+        '  <path d="M158,151 L158,160 L166,160 L166,172 L174,172 L174,184 '
+        'L186,184 L186,198 L198,198 L198,214 L212,214 L212,230 L226,230 '
+        'L226,246 L398,246 L398,151 Z" fill="#1f4a5f" opacity="0.38"/>'
+    )
+    parts.append(
+        '  <path d="M398,151 L416,158 L430,170 L446,187 L462,204 L478,224 '
+        'L494,246 L398,246 Z" fill="#173e50" opacity="0.48"/>'
+    )
+    parts.append(
+        '  <path d="M174,155 L174,166 M198,151 L198,170 M226,151 L226,183 '
+        'M260,151 L260,166 M306,151 L306,175 M350,151 L350,163 '
+        'M612,148 L612,162 M626,145 L626,158 M640,149 L640,165 '
+        'M486,201 L512,188 L542,177 M690,181 L711,194 L735,205" '
+        'fill="none" stroke="#cbd5e1" stroke-width="1.4" opacity="0.28"/>'
     )
 
     # A pale crescent of sand and a thin line of surf frame the bay.
