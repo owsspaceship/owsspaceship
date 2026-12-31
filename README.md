@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/living-scene.svg" alt="Living Scene — Cape Town sky and weekly contribution garden" width="100%" />
+  <img src="./assets/living-scene.svg" alt="Living Scene — Cape Town sky and beachcombing scene" width="100%" />
 </div>
 
 <br/>
@@ -31,14 +31,14 @@ I am particularly interested in bridging theoretical mathematics and applied com
 
 ---
 
-### Contribution Activity & Garden
+### Contribution Activity & Conchology
 
 <p align="center">
-  <img src="./assets/garden-beds.svg" alt="Garden Beds — Top Languages" width="49%" />
-  <img src="./assets/growing-season.svg" alt="Growing Season — 26 Weeks" width="49%" />
+  <img src="./assets/shell-collection.svg" alt="Shell Collection — Top Languages" width="49%" />
+  <img src="./assets/beachcombing.svg" alt="Beachcombing — 26 Weeks of Contributions" width="49%" />
 </p>
 
-> *In the scene above, the sky reflects live weather and time in Cape Town, while each plant in the garden represents one week of GitHub contributions.*
+> *The Cape Town scene reflects live weather and time; each shell in the 26-week beachcombing chart represents a day of GitHub contributions, and the shell collection shows top languages.*
 
 ---
 

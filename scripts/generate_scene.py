@@ -3,9 +3,9 @@
 Generate Living Scene SVG cards for a GitHub profile README.
 
 Produces three SVGs in ./assets/:
-  1. living-scene.svg   - Live Cape Town weather sky + weekly contribution garden
-  2. garden-beds.svg    - Top repository languages styled as garden beds
-  3. growing-season.svg - 26-week contribution heatmap + streak metrics
+  1. living-scene.svg   - Live Cape Town weather sky + beachcombing scene
+  2. shell-collection.svg - Top repository languages styled as collected shells
+  3. beachcombing.svg   - 26-week contribution activity + streak metrics
 
 Uses only the Python standard library so GitHub Actions needs zero pip installs.
 """
@@ -518,7 +518,7 @@ def render_living_scene(
             f'fill="{pal["hill_front"]}" opacity="0.72"/>'
         )
 
-    # Shells replace the contribution plants on the beach.
+    # Shells mark contribution activity along the beach.
     shells = [
         (42, 315, 0.8), (83, 295, 0.9), (126, 327, 1.0), (169, 308, 0.75),
         (207, 321, 0.85), (254, 294, 0.8), (302, 328, 1.0), (348, 307, 0.9),
@@ -595,26 +595,30 @@ def render_living_scene(
     return "\n".join(parts)
 
 
-def render_garden_beds(stats: dict[str, Any]) -> str:
-    """Render the Garden Beds (top languages) SVG card (442 x 250)."""
+def render_shell_collection(stats: dict[str, Any]) -> str:
+    """Render the top languages as a beachcomber's shell collection."""
     w, h = 442, 250
     langs = stats["languages"] or [
         {"name": "Python", "color": "#3572A5", "pct": 100},
     ]
 
     parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Garden Beds - Top Languages">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Shell Collection - Top Languages">',
         "<defs>",
-        '  <linearGradient id="bedsBg" x1="0" y1="0" x2="1" y2="1">',
-        '    <stop offset="0%" stop-color="#0f1722"/>',
-        '    <stop offset="100%" stop-color="#13222b"/>',
+        '  <linearGradient id="collectionBg" x1="0" y1="0" x2="1" y2="1">',
+        '    <stop offset="0%" stop-color="#102536"/>',
+        '    <stop offset="100%" stop-color="#174252"/>',
         "  </linearGradient>",
         "</defs>",
-        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="url(#bedsBg)" stroke="#21313f" stroke-width="1.5"/>',
-        # Header icon + label
-        '<circle cx="29" cy="30" r="4" fill="none" stroke="#86efac" stroke-width="1.8"/>',
-        '<text x="40" y="34" fill="#86efac" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
-        'font-size="11.5" font-weight="700" letter-spacing="1.4">GARDEN BEDS</text>',
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="url(#collectionBg)" stroke="#315467" stroke-width="1.5"/>',
+        '<path d="M1,204 Q88,194 176,205 T351,202 T441,205 L441,249 L1,249 Z" fill="#d2b993" opacity="0.12"/>',
+        '<path d="M1,205 Q88,195 176,206 T351,203 T441,206" fill="none" stroke="#a8d7d9" stroke-width="1.2" opacity="0.45"/>',
+        '<g transform="translate(29,29)" fill="none" stroke="#f1c89a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">',
+        '<path d="M-6,3 C-7,-1 -4,-5 0,-6 C4,-5 7,-1 6,3 Q0,7 -6,3 Z"/>',
+        '<path d="M0,5 L0,-4 M-4,3 L-2,-3 M4,3 L2,-3"/>',
+        "</g>",
+        '<text x="42" y="34" fill="#f1c89a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+        'font-size="11.5" font-weight="700" letter-spacing="1.4">SHELL COLLECTION · TOP LANGUAGES</text>',
     ]
 
     start_y = 66
@@ -631,13 +635,19 @@ def render_garden_beds(stats: dict[str, Any]) -> str:
         pct = max(1, min(100, int(lang["pct"])))
         fill_w = max(8, round(bar_max_w * pct / 100.0, 1))
 
-        parts.append(f'<circle cx="29" cy="{y + 5}" r="4.5" fill="{color}"/>')
+        parts.append(
+            f'<g transform="translate(29,{y + 5})" fill="{color}" stroke="#f8fafc" '
+            'stroke-opacity="0.35" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M-4.5,2 C-5,-1 -3,-4 0,-4.5 C3,-4 5,-1 4.5,2 Q0,5 -4.5,2 Z"/>'
+            '<path d="M0,3.5 L0,-3 M-3,2 L-1.5,-2.5 M3,2 L1.5,-2.5" fill="none"/>'
+            '</g>'
+        )
         parts.append(
             f'<text x="42" y="{y + 9}" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" '
             f'font-size="12.5" font-weight="500">{html.escape(name)}</text>'
         )
         parts.append(
-            f'<rect x="{bar_x}" y="{y}" width="{bar_max_w}" height="10" rx="5" fill="#1e293b"/>'
+            f'<rect x="{bar_x}" y="{y}" width="{bar_max_w}" height="10" rx="5" fill="#1c3545"/>'
         )
         parts.append(
             f'<rect x="{bar_x}" y="{y}" width="{fill_w}" height="10" rx="5" fill="{color}"/>'
@@ -647,47 +657,63 @@ def render_garden_beds(stats: dict[str, Any]) -> str:
             f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">{pct}%</text>'
         )
 
-    parts.append("</svg>")
+    parts.extend([
+        '<g transform="translate(401,222)" fill="none" stroke="#f1c89a" stroke-width="1" opacity="0.55">',
+        '<path d="M-6,2 C-6,-1 -3,-5 0,-5 C3,-5 6,-1 6,2 Q0,6 -6,2 Z"/>',
+        '<path d="M0,4 L0,-3 M-3,2 L-1.5,-2 M3,2 L1.5,-2"/>',
+        "</g>",
+        "</svg>",
+    ])
     return "\n".join(parts)
 
 
 def heatmap_color(count: int, max_count: int) -> str:
-    """Return dark-garden heatmap cell color."""
+    """Return a coastal shell-collection color for a contribution day."""
     if count <= 0:
-        return "#253137"
+        return "#263d49"
     ratio = count / max(max_count, 1)
     if ratio >= 0.82:
-        return "#fcd34d"  # Golden bloom for peak days
+        return "#f2c078"
     if ratio >= 0.55:
-        return "#84cc51"
+        return "#8ac8c6"
     if ratio >= 0.30:
-        return "#5a9a3b"
+        return "#4f9cab"
     if ratio >= 0.12:
-        return "#3b6930"
-    return "#2b4a29"
+        return "#326e83"
+    return "#285365"
 
 
-def render_growing_season(stats: dict[str, Any]) -> str:
-    """Render the Growing Season (26 weeks) SVG card (442 x 250)."""
+def render_beachcombing(stats: dict[str, Any]) -> str:
+    """Render 26 weeks of contribution activity as beachcombed shells."""
     w, h = 442, 250
     weeks = stats["weeks"][-26:]
     all_counts = [int(d["contributionCount"]) for wk in weeks for d in wk["contributionDays"]]
     max_count = max(all_counts) if any(all_counts) else 1
 
     parts: list[str] = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Growing Season - 26 Weeks">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Beachcombing - 26 Weeks of Contributions">',
         "<defs>",
-        '  <clipPath id="seasonClip"><rect x="1" y="1" width="440" height="248" rx="14"/></clipPath>',
-        '  <linearGradient id="seasonBg" x1="0" y1="0" x2="1" y2="1">',
-        '    <stop offset="0%" stop-color="#111d24"/>',
-        '    <stop offset="100%" stop-color="#172c1d"/>',
+        '  <clipPath id="beachClip"><rect x="1" y="1" width="440" height="248" rx="14"/></clipPath>',
+        '  <linearGradient id="beachCardBg" x1="0" y1="0" x2="0" y2="1">',
+        '    <stop offset="0%" stop-color="#123044"/>',
+        '    <stop offset="70%" stop-color="#174557"/>',
+        '    <stop offset="100%" stop-color="#7d7764"/>',
         "  </linearGradient>",
+        '  <linearGradient id="shoreWash" x1="0" y1="0" x2="0" y2="1">',
+        '    <stop offset="0%" stop-color="#b9e0d9" stop-opacity="0.04"/>',
+        '    <stop offset="100%" stop-color="#b9e0d9" stop-opacity="0.22"/>',
+        '  </linearGradient>',
         "</defs>",
-        '<g clip-path="url(#seasonClip)">',
-        f'  <rect x="0" y="0" width="{w}" height="{h}" fill="url(#seasonBg)"/>',
-        '  <circle cx="29" cy="30" r="4" fill="none" stroke="#86efac" stroke-width="1.8"/>',
-        '  <text x="40" y="34" fill="#86efac" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
-        'font-size="11.5" font-weight="700" letter-spacing="1.4">GROWING SEASON · 26 WEEKS</text>',
+        '<g clip-path="url(#beachClip)">',
+        f'  <rect x="0" y="0" width="{w}" height="{h}" fill="url(#beachCardBg)"/>',
+        '  <path d="M0,209 Q95,199 188,210 T365,207 T442,211 L442,250 L0,250 Z" fill="url(#shoreWash)"/>',
+        '  <path d="M0,209 Q95,199 188,210 T365,207 T442,211" fill="none" stroke="#c4e4df" stroke-width="1.1" opacity="0.55"/>',
+        '  <g transform="translate(29,29)" fill="none" stroke="#f1c89a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">',
+        '    <path d="M-6,3 C-7,-1 -4,-5 0,-6 C4,-5 7,-1 6,3 Q0,7 -6,3 Z"/>',
+        '    <path d="M0,5 L0,-4 M-4,3 L-2,-3 M4,3 L2,-3"/>',
+        "  </g>",
+        '  <text x="42" y="34" fill="#f1c89a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+        'font-size="11.5" font-weight="700" letter-spacing="1.4">BEACHCOMBING · 26 WEEKS</text>',
     ]
 
     # 26-column x 7-row contribution grid
@@ -699,14 +725,21 @@ def render_growing_season(stats: dict[str, Any]) -> str:
             cx = round(grid_x + col * (cell + gap), 1)
             cy = round(grid_y + row * (cell + gap), 1)
             color = heatmap_color(int(day["contributionCount"]), max_count)
-            parts.append(f'  <rect x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="2" fill="{color}"/>')
+            parts.append(
+                f'  <g transform="translate({cx},{cy})" fill="{color}">'
+                f'<path d="M0,7 C-1,5 0,2 2,1 C3,0.5 4,0.2 4.25,0 '
+                f'C4.5,0.2 5.5,0.5 6.5,1 C8.5,2 9.5,5 8.5,7 Q4.25,9.2 0,7 Z"/>'
+                f'<path d="M4.25,7.5 L4.25,1.4 M1.5,6.5 L3.1,1.2 M7,6.5 L5.4,1.2" '
+                'fill="none" stroke="#f8fafc" stroke-opacity="0.42" stroke-width="0.55"/>'
+                "</g>"
+            )
 
     # Right-side streak & annual metrics
     stat_x = 326
     metrics = [
-        ("WATERED IN A ROW", f"{stats['current_streak']} days", 68),
-        ("LONGEST BLOOM", f"{stats['longest_streak']} days", 118),
-        ("SEEDS THIS YEAR", f"{stats['year_total']:,}", 168),
+        ("TIDE STREAK", f"{stats['current_streak']} days", 68),
+        ("LONGEST STREAK", f"{stats['longest_streak']} days", 118),
+        ("SHELLS COLLECTED", f"{stats['year_total']:,}", 168),
     ]
     for label, value, my in metrics:
         parts.append(
@@ -718,16 +751,9 @@ def render_growing_season(stats: dict[str, Any]) -> str:
             f'font-size="19" font-weight="700">{html.escape(value)}</text>'
         )
 
-    # Decorative grass blades at the bottom edge
-    parts.append('  <g stroke="#3f6b29" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.85">')
-    for gx in range(14, w, 24):
-        bend = 5 if (gx // 24) % 2 == 0 else -4
-        height = 18 if (gx // 24) % 3 == 0 else 13
-        parts.append(f'    <path d="M{gx},{h} Q{gx + bend},{h - height // 2} {gx + bend + 2},{h - height}"/>')
-    parts.append("  </g>")
     parts.append("</g>")
     parts.append(
-        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="none" stroke="#22362a" stroke-width="1.5"/>'
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="none" stroke="#315467" stroke-width="1.5"/>'
     )
     parts.append("</svg>")
     return "\n".join(parts)
@@ -764,8 +790,8 @@ def main() -> None:
     (out_dir / "living-scene.svg").write_text(
         render_living_scene(args.username, args.location, weather, stats), encoding="utf-8"
     )
-    (out_dir / "garden-beds.svg").write_text(render_garden_beds(stats), encoding="utf-8")
-    (out_dir / "growing-season.svg").write_text(render_growing_season(stats), encoding="utf-8")
+    (out_dir / "shell-collection.svg").write_text(render_shell_collection(stats), encoding="utf-8")
+    (out_dir / "beachcombing.svg").write_text(render_beachcombing(stats), encoding="utf-8")
     print(f"Generated SVGs in {out_dir.resolve()} for @{args.username}")
 
 
